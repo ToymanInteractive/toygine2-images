@@ -20,7 +20,7 @@
 
 # Pinned toolchain versions. Global ARGs so the final image can expose them as labels;
 # CLOWNMDSDK_COMMIT and BLASTEM_COMMIT are bumped like dependencies by the update workflows.
-ARG CLOWNMDSDK_COMMIT=bfb4694f8d948f1e54a07f0c66a0ae8acc744703
+ARG CLOWNMDSDK_COMMIT=e249280afb851dc2b568a85c68451cceccfde19e
 ARG GCC_VERSION=16.2.0
 ARG BLASTEM_COMMIT=930f80483cee29a88405505c130a8673b7f1babe
 
