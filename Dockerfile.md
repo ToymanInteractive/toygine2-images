@@ -22,7 +22,7 @@
 # CLOWNMDSDK_COMMIT and BLASTEM_COMMIT are bumped like dependencies by the update workflows.
 ARG CLOWNMDSDK_COMMIT=bfb4694f8d948f1e54a07f0c66a0ae8acc744703
 ARG GCC_VERSION=16.2.0
-ARG BLASTEM_COMMIT=1af0cbf4c7d6daca226be5741319ab540711ba33
+ARG BLASTEM_COMMIT=5a2d25d46828e1e2a12834940e4e84aed99064f9
 
 # GitHub CLI release and archive sha256s, the same in every Dockerfile; update_gh_release.yaml
 # bumps them all at once.
