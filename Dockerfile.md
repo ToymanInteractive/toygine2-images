@@ -20,7 +20,7 @@
 
 # Pinned toolchain versions. Global ARGs so the final image can expose them as labels;
 # CLOWNMDSDK_COMMIT and BLASTEM_COMMIT are bumped like dependencies by the update workflows.
-ARG CLOWNMDSDK_COMMIT=bfb4694f8d948f1e54a07f0c66a0ae8acc744703
+ARG CLOWNMDSDK_COMMIT=e249280afb851dc2b568a85c68451cceccfde19e
 ARG GCC_VERSION=16.2.0
 ARG BLASTEM_COMMIT=f4c2deae7a9ab866d724a0ff380d759b238c5f61
 
@@ -40,7 +40,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # purpose: MAKEINFO=true below skips the info manuals nobody reads here.
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
     build-essential cmake git curl ca-certificates patch flex bison \
-    libgmp-dev libmpfr-dev libmpc-dev libzstd-dev xz-utils \
+    libgmp-dev libmpfr-dev libmpc-dev libzstd-dev xz-utils sudo \
     && rm -rf /var/lib/apt/lists/*
 
 # Pinned for reproducibility, bumped like a dependency.
