@@ -40,7 +40,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # purpose: MAKEINFO=true below skips the info manuals nobody reads here.
 RUN apt-get update -qq && apt-get install -y --no-install-recommends \
     build-essential cmake git curl ca-certificates patch flex bison \
-    libgmp-dev libmpfr-dev libmpc-dev libzstd-dev xz-utils \
+    libgmp-dev libmpfr-dev libmpc-dev libzstd-dev xz-utils sudo \
     && rm -rf /var/lib/apt/lists/*
 
 # Pinned for reproducibility, bumped like a dependency.
