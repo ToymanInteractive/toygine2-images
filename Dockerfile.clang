@@ -17,10 +17,10 @@
 
 # Global so the final image can label it. The update workflow bumps all four from GitHub's upload
 # digests: the source tarball and one archive per platform.
-ARG LLVM_VERSION=23.1.7
-ARG LLVM_SRC_SHA256=dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c
-ARG LLVM_SHA256_AMD64=bfee2ae6c504a25959214f4af7bfaa7e29b4aaef54f98f59daa3385449c5baf0
-ARG LLVM_SHA256_ARM64=c857d14fc85529a275f37299592886b6e15054200c33694527a07f34fc216260
+ARG LLVM_VERSION=23.1.8
+ARG LLVM_SRC_SHA256=3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433
+ARG LLVM_SHA256_AMD64=d14d3b1a4aa77813d489e79ea27c9dd8f9d560f6be416ece307dffaf8e3a4c0b
+ARG LLVM_SHA256_ARM64=788ba56506544d98bb5a29e59ac1c80055d879faeb5b1c6c74c199a39ad68f38
 
 # Bumped by hand from the release asset's digest; lcov has no update workflow.
 ARG LCOV_VERSION=2.5
