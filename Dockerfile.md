@@ -97,6 +97,28 @@ RUN cd /tmp/clownmdsdk/stage3 && bash ./as.sh "$(nproc)"
 RUN cd /tmp/clownmdsdk/stage4 \
     && bash ./misc.sh "$(nproc)"
 
+# Patch toolchain.cmake so its add_executable wrapper skips IMPORTED targets: CMake rejects
+# target_link_options on them. Normalize CRLF around patch(1).
+RUN cd /opt/clownmdsdk \
+    && sed -i 's/\r$//' toolchain.cmake \
+    && patch --batch -p1 <<'PATCH' && sed -i 's/$/\r/' toolchain.cmake
+--- a/toolchain.cmake
++++ b/toolchain.cmake
+@@ -91,6 +91,12 @@
+ 
+ 		_add_executable(${name} ${NORMAL_ARGS})
+ 
++		# CMake rejects target_link_options on IMPORTED targets.
++		get_property(_clownmdsdk_imported TARGET ${name} PROPERTY IMPORTED)
++		if(_clownmdsdk_imported)
++			return()
++		endif()
++
+ 		# So we can study the generated assembly.
+ 		target_link_options(${name} PUBLIC -save-temps=obj -fverbose-asm "LINKER:-Map=${CMAKE_CURRENT_BINARY_DIR}/${name}.map")
+ 
+PATCH
+
 # Smoke test: build the template cartridge with the freshly built toolchain.
 RUN if [ "${SKIP_SMOKE_TEST}" != "1" ]; then \
     make -C /tmp/clownmdsdk/example/template-cartridge -j"$(nproc)" \
