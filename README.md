@@ -73,6 +73,8 @@ docker run --rm -v "$PWD":/workspace -w /workspace \
 
 The toolchain is installed into `/opt/clownmdsdk`.
 
+`Dockerfile.md` patches `toolchain.cmake` in ClownMDSDK v4.0.0 (`e249280afb851dc2b568a85c68451cceccfde19e`) before the smoke test. CMake rejects the compile and link options that its `add_executable()` wrapper adds to `IMPORTED` targets, so `find_package(Git)` broke configure when `FindGit` created `Git::Git`. The patch makes the wrapper return early for imported targets; regular executables still get every v4 flag. It lives in [`patches/clownmdsdk-toolchain-imported.patch`](patches/clownmdsdk-toolchain-imported.patch) and is also embedded in `Dockerfile.md`, since the build context is empty.
+
 Run (build a Makefile project mounted from the host):
 
 ```sh
