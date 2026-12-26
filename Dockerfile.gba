@@ -17,7 +17,7 @@
 
 # Pinned mGBA commit. It is a global ARG so the builder stage and the final image's metadata
 # label read the same value; the update workflow bumps it like a dependency.
-ARG MGBA_COMMIT=d1ffd5840ab672d51bdbb772d28f761222cfead9
+ARG MGBA_COMMIT=85da8d5b88a2dbb3dc8b49f6c4011942e7d8427b
 
 # Pinned emibios release and the sha256 of its gba_bios.bin; the update workflow bumps both.
 ARG EMIBIOS_VERSION=0.2.2
