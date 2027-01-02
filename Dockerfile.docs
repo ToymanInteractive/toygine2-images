@@ -9,8 +9,8 @@
 #       cmake --build --preset linux-debug --target docs
 
 # Global for the label; the update workflow bumps both from the tarball's GitHub digest.
-ARG DOXYGEN_VERSION=1.18.0
-ARG DOXYGEN_SHA256=a1deed70a6785bbec95a2b2a9e419dc7f7b223a9d74a8644ae611c8e2dcdd354
+ARG DOXYGEN_VERSION=1.19.0
+ARG DOXYGEN_SHA256=cc251f5cb22e567494d4438d4974fed676b89233bcbd1bcedc75fd5aff2a7f21
 
 # --- Stage 1: Doxygen builder ---
 # The base's GCC 16 builds it, so it uses the same libstdc++ as the final image.
